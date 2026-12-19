@@ -1,0 +1,9 @@
+{
+  "name": "nastaliq-shorts",
+  "version": "1.0.0",
+  "description": "Free Urdu & Sindhi Nastaliq captions for Shorts, Reels and TikTok, in your browser.",
+  "main": "captions.js",
+  "scripts": { "test": "node test.js" },
+  "keywords": ["urdu", "sindhi", "nastaliq", "captions", "subtitles", "shorts", "tiktok", "reels", "srt"],
+  "license": "MIT"
+}

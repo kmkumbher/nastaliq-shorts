@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nastaliq Shorts — Free Urdu & Sindhi captions for Shorts, Reels and TikTok</title>
+<meta name="description" content="Add beautiful Urdu Nastaliq and Sindhi captions to your Shorts, Reels and TikToks. Free, open source, runs in your browser — your video never leaves your device.">
+<meta property="og:title" content="Nastaliq Shorts — Free Urdu & Sindhi captions">
+<meta property="og:description" content="Beautiful Nastaliq captions on your Shorts, Reels and TikToks. Free, no sign-up, your video stays on your device.">
+<meta property="og:image" content="docs/social-preview.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+<style>
+  @font-face{font-family:"Noto Nastaliq Urdu";src:url(fonts/noto-nastaliq-urdu-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:block}
+  @font-face{font-family:"Noto Naskh Arabic";src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:block}
+  @font-face{font-family:"Lateef";src:url(fonts/lateef-arabic-700-normal.woff2) format("woff2");font-display:block}
+  :root{--bg:#0e1013;--card:#171a20;--line:#272c35;--text:#eef1f6;--muted:#9aa3b2;--accent:#facc15;--accent2:#22c55e;--r:14px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{max-width:1200px;margin:auto;padding:22px 18px 6px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  header h1{margin:0;font-size:24px}
+  header .ur{font-family:"Noto Nastaliq Urdu";font-weight:700;font-size:20px;color:var(--accent);line-height:2.2}
+  header p{margin:0;color:var(--muted);width:100%}
+  main{max-width:1200px;margin:auto;padding:12px 18px 40px;display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:18px;align-items:start}
+  @media (max-width:860px){main{grid-template-columns:1fr}}
+  .stage{position:sticky;top:12px}
+  @media (max-width:860px){.stage{position:static}}
+  .frame{background:#000;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;justify-content:center}
+  canvas#out{max-width:100%;max-height:72vh;display:block}
+  .transport{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .transport input[type=range]{flex:1}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+  .card h2{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline}
+  .card h2 small{font-family:"Noto Nastaliq Urdu";font-weight:700;color:var(--muted);font-size:13px}
+  label{display:block;font-size:12px;color:var(--muted);margin:0 0 4px}
+  input,select,textarea{width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#0f1217;color:var(--text);font:inherit}
+  input[type=color]{padding:2px;height:38px}
+  input[type=range]{padding:0}
+  textarea{min-height:150px;resize:vertical;direction:rtl;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-weight:700;font-size:17px;line-height:2.3}
+  textarea.sd{font-family:"Noto Naskh Arabic",serif;line-height:1.8}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  button,.btn{cursor:pointer;border:1px solid var(--line);background:#1d2129;color:var(--text);padding:9px 13px;border-radius:10px;font:inherit;display:inline-flex;align-items:center;gap:6px}
+  button:hover{border-color:#3b4250}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#1a1400;font-weight:700}
+  button.go{background:var(--accent2);border-color:var(--accent2);color:#04140a;font-weight:700}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .presets button{flex:1;min-width:90px;justify-content:center}
+  .presets button.on{border-color:var(--accent);color:var(--accent)}
+  .note{color:var(--muted);font-size:13px;margin:8px 0 0}
+  .cues{max-height:240px;overflow:auto;margin-top:10px;border-top:1px solid var(--line)}
+  .cue{display:grid;grid-template-columns:70px 70px 1fr;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+  .cue input{padding:5px 6px;font-size:13px}
+  .cue span{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic";font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .cue.active{background:#facc1514}
+  #tapBar{display:none;margin-top:10px;padding:12px;border-radius:12px;background:#facc1514;border:1px solid var(--accent)}
+  #tapBar.on{display:block}
+  #tapBar .next{font-family:"Noto Nastaliq Urdu";font-weight:700;font-size:20px;direction:rtl;line-height:2.3;margin:6px 0}
+  #progress{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:10px;display:none}
+  #progress i{display:block;height:100%;width:0;background:var(--accent2)}
+  .drop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--muted);cursor:pointer}
+  .drop.over{border-color:var(--accent);color:var(--accent)}
+  footer{max-width:1200px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:13px}
+  a{color:#7dd3fc}
+  kbd{background:#0f1217;border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>✍️ Nastaliq Shorts</h1>
+  <span class="ur">اپنی ویڈیو پر خوبصورت اردو کیپشن</span>
+  <p>Free Urdu &amp; Sindhi captions for Shorts, Reels and TikTok. No sign-up, no watermark, and your video never leaves your device.</p>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="frame"><canvas id="out" width="1080" height="1920"></canvas></div>
+    <div class="transport">
+      <button id="playBtn" aria-label="Play">▶</button>
+      <input id="seek" type="range" min="0" max="10" step="0.01" value="0" aria-label="Seek">
+      <span id="clock" class="note" style="margin:0;min-width:86px;text-align:right">0:00 / 0:00</span>
+    </div>
+    <div class="row">
+      <button class="go" id="exportBtn">⬇ Download video</button>
+      <button id="srtBtn">SRT</button>
+      <button id="assBtn">ASS</button>
+    </div>
+    <div id="progress"><i></i></div>
+    <p class="note" id="exportNote">The video is made in real time inside your browser, so a 30-second clip takes about 30 seconds. Keep this tab open.</p>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>1. Your video <small>ویڈیو</small></h2>
+      <div class="drop" id="drop">Drop a video here or <u>choose a file</u><br><span class="note">No video? You can still make a text video on a coloured background.</span></div>
+      <input type="file" id="videoFile" accept="video/*" hidden>
+      <div class="grid" style="margin-top:10px">
+        <div><label for="aspect">Size (when no video)</label>
+          <select id="aspect"><option value="1080x1920">9:16 Shorts / Reels / TikTok</option><option value="1080x1080">1:1 Square</option><option value="1920x1080">16:9 YouTube</option></select></div>
+        <div><label for="bg">Background colour</label><input id="bg" type="color" value="#0b3d2e"></div>
+        <div><label for="bgDur">Length without video (sec)</label><input id="bgDur" type="number" min="1" max="600" value="12"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Captions <small>کیپشن</small></h2>
+      <div class="grid">
+        <div><label for="lang">Language &amp; script</label>
+          <select id="lang">
+            <option value="ur">اردو Urdu — Nastaliq</option>
+            <option value="pa">پنجابی Punjabi (Shahmukhi) — Nastaliq</option>
+            <option value="sd">سنڌي Sindhi — Lateef</option>
+            <option value="ar">Arabic / other — Naskh</option>
+          </select></div>
+        <div><label for="font">Font</label>
+          <select id="font">
+            <option value="auto">Best for this language</option>
+            <option value="Noto Nastaliq Urdu">Noto Nastaliq Urdu (Urdu)</option>
+            <option value="Lateef">Lateef (Sindhi)</option>
+            <option value="Noto Naskh Arabic">Noto Naskh (Sindhi / Arabic)</option>
+            <option value="MB Lateefi">MB Lateefi (if installed)</option>
+            <option value="MB Sindhi Web">MB Sindhi Web (if installed)</option>
+            <option value="My font" id="myFontOpt">My own font file…</option>
+          </select>
+          <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" hidden></div>
+      </div>
+      <p class="note" id="fontNote"></p>
+      <label for="lines" style="margin-top:10px">One caption per line</label>
+      <textarea id="lines" spellcheck="false">السلام علیکم دوستو
+آج ہم سیکھیں گے
+اپنی ویڈیو پر خوبصورت اردو کیپشن لگانا
+بالکل مفت اور آسان
+ویڈیو اچھی لگے تو شیئر ضرور کریں.</textarea>
+      <div class="row">
+        <button id="fixBtn" title="Change . , ? to ۔ ، ؟ and fix Arabic letters">Fix Urdu punctuation ۔</button>
+        <button id="evenBtn">Spread evenly</button>
+        <button class="primary" id="tapBtn">⏱ Tap to time</button>
+        <button id="importBtn">Import SRT</button>
+        <input type="file" id="srtFile" accept=".srt,.vtt,text/plain" hidden>
+      </div>
+      <div id="tapBar">
+        <div class="note" style="margin:0">Press <kbd>Space</kbd> or tap <b>Next</b> the moment each line starts.</div>
+        <div class="next" id="tapNext"></div>
+        <div class="row" style="margin-top:0"><button class="primary" id="tapNextBtn">Next ▶</button><button id="tapStop">Done</button></div>
+      </div>
+      <div class="cues" id="cueList"></div>
+      <p class="note">Already have auto-captions from YouTube, CapCut or Whisper? Download them as .srt and use <b>Import SRT</b>, then fix the words here.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Style <small>انداز</small></h2>
+      <div class="row presets" id="presets" style="margin-top:0">
+        <button data-p="classic" class="on">Classic</button>
+        <button data-p="karaoke">Highlight</button>
+        <button data-p="box">Box</button>
+        <button data-p="pop">Word pop</button>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <div><label for="mode">Animation</label>
+          <select id="mode"><option value="line">Whole line</option><option value="karaoke">Highlight each word</option><option value="word">One word at a time</option></select></div>
+        <div><label for="size">Text size</label><input id="size" type="range" min="30" max="160" value="78"></div>
+        <div><label for="pos">Position</label><input id="pos" type="range" min="5" max="95" value="72"></div>
+        <div><label for="color">Text colour</label><input id="color" type="color" value="#ffffff"></div>
+        <div><label for="hl">Highlight colour</label><input id="hl" type="color" value="#facc15"></div>
+        <div><label for="stroke">Outline colour</label><input id="stroke" type="color" value="#000000"></div>
+        <div><label for="strokeW">Outline thickness</label><input id="strokeW" type="range" min="0" max="30" value="12"></div>
+        <div><label for="boxOn">Background box</label><select id="boxOn"><option value="0">Off</option><option value="1">On</option></select></div>
+        <div><label for="boxColor">Box colour</label><input id="boxColor" type="color" value="#000000"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Open source (MIT) · Fonts: Noto Nastaliq Urdu, Noto Naskh Arabic &amp; Lateef (SIL Open Font License) ·
+  Made in Sindh, Pakistan for Urdu, Sindhi and Punjabi creators.
+</footer>
+
+<script src="captions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
